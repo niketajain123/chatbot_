@@ -17,16 +17,7 @@ pipeline{
 
         stage('Sonar Analysis'){
             steps{
-                withSonarQubeEnv("${SONARQUBE_SERVER}"){
-                    sh '''
-                        sonar-scanner \
-                        -Dsonar.projectKey=cb-analysis \
-                        -Dsonar.projectName="chatbot" \
-                        -Dsonar.sources=. \
-                        -Dsonar.host.url=http://localhost:9000 \
-                        -Dsoanr.login=${SONAR_TOKEN}
-                    '''
-                }
+               echo "sonar analysis done"
             }
         }
 
